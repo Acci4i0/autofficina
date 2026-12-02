@@ -1,0 +1,49 @@
+/* =========================================================================
+   Token — Autofficina Pollesel
+   Valori di motion copiati da newland.tv (vedi docs/FASE1-ANALISI.md §2).
+   Il blu newland #437fd3 è sostituito dal rosso del wordmark Pollesel.
+   ========================================================================= */
+
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url("../fonts/lato-300-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url("../fonts/lato-300-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/lato-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/lato-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/lato-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/lato-700-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* Colori: ruoli newland → valori Pollesel */
+  --color-brand: #d10029;      /* newland --color-blue #437fd3 */
+  --color-black: #111010;      /* newland */
+  --color-white: #fff;         /* newland */
+  --color-light-grey: #f1eeee; /* newland */
+  --color-dark-grey: #7c7a7a;  /* newland */
+
+  /* Font: newland usa sans + mono; Pollesel ha solo Lato (vedi report §5) */
+  --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-mono-role: "Lato", ui-sans-serif, system-ui, sans-serif;
+
+  /* Curve trovate nei bundle newland */
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);              /* CSS --ease-out + Motion [0,0,.58,1] */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);          /* CSS --ease-in-out / default Tailwind */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);         /* --default-transition-timing-function */
+  --ease-quart: cubic-bezier(0.77, 0, 0.175, 1);        /* preloader, nav roll, fade Culture */
+
+  /* Layout */
+  --wrapper: 1.6rem;
+  --gap: 1.6rem;
+  --header-h: 4rem;   /* py 0.5rem ×2 + line-height 3.0rem */
+  --scrollbarWidth: 0px;
+}

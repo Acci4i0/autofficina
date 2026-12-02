@@ -1,0 +1,7 @@
+# Materiale di analisi: bundle e CSS di newland.tv (codice di terzi, non va pubblicato)
+_research/
+# Output locali
+tests/output/
+node_modules/
+.claude/
+.DS_Store

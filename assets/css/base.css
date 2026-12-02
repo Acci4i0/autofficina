@@ -1,0 +1,86 @@
+/* =========================================================================
+   Base — reset e tipografia (valori 1:1 da newland main.css, scala html 10px)
+   ========================================================================= */
+
+*, ::before, ::after, ::backdrop { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+html { font-size: 10px; -webkit-text-size-adjust: 100%; tab-size: 4; line-height: 1.5; font-family: var(--font-sans); }
+body {
+  color: var(--color-black);
+  background: var(--color-white);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+  font-size: 1.6rem;
+}
+a { color: inherit; text-decoration: inherit; }
+a, button { cursor: pointer; }
+ul, ol, menu { list-style: none; }
+img, video, svg, canvas { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+button, input, textarea, select {
+  font: inherit; letter-spacing: inherit; color: inherit; background-color: transparent; border-radius: 0; opacity: 1;
+}
+::placeholder { opacity: 1; color: color-mix(in oklab, currentColor 50%, transparent); }
+address { font-style: normal; }
+h1, h2, h3, h4, p { font-size: inherit; font-weight: inherit; }
+
+/* newland 67914 W(): cursore di attesa al click su un link interno */
+body.loading, body.loading * { cursor: wait !important; }
+body.loading { user-select: none; -webkit-user-select: none; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---- Tipografia (newland .caption*, .body*, .heading*) ---- */
+.caption-uppercase { font-size: 1rem; line-height: 1.2rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.caption-large { font-family: var(--font-mono-role); font-size: 1rem; line-height: 1.2rem; letter-spacing: 0.1em; }
+.caption { font-family: var(--font-sans); font-size: 1rem; line-height: 1.2rem; letter-spacing: 0.02em; }
+.body { font-family: var(--font-sans); font-size: 1.3rem; line-height: 1.8rem; letter-spacing: -0.01em; }
+.body-large { font-family: var(--font-sans); font-size: 2rem; line-height: 2.2rem; letter-spacing: -0.03em; }
+.heading { font-family: var(--font-sans); font-size: 2.8rem; line-height: 3rem; letter-spacing: -0.04em; }
+@media (min-width: 1024px) {
+  .body { font-size: 1.4rem; line-height: 1.9rem; }
+  .body-large { font-size: 2.4rem; line-height: 2.6rem; }
+  .heading { font-size: 3.2rem; line-height: 3.2rem; }
+}
+.body p + p { margin-top: 1.9rem; }
+
+/* ---- Layout (newland .wrapper, .grid-default, .gap-default) ---- */
+.wrapper { padding-inline: var(--wrapper); }
+.grid-default { display: grid; column-gap: var(--gap); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.gap-default { column-gap: var(--gap); }
+@media (min-width: 1024px) { .grid-default { grid-template-columns: repeat(24, minmax(0, 1fr)); } }
+
+/* ---- Link (newland .link-*): colore in 100ms ease-out, solo dispositivi con hover ---- */
+.link-secondary, .link-tertiary {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 0.1s; transition-timing-function: var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .link-secondary, .link-secondary:hover { color: var(--color-brand); }
+  .link-tertiary:hover { color: var(--color-white); }
+}
+
+/* ---- Effetto immagine (newland .effect-image-blue → rosso Pollesel) ---- */
+.effect-image { position: relative; }
+.effect-image::before, .effect-image::after {
+  content: ""; position: absolute; inset: 0; opacity: 0;
+  transition-property: opacity; transition-duration: 0.1s; transition-timing-function: var(--ease-out);
+}
+.effect-image::before { background-color: var(--color-black); mix-blend-mode: color; z-index: 1; }
+.effect-image::after { background-color: var(--color-brand); mix-blend-mode: screen; z-index: 2; }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .effect-image::before, .group:hover .effect-image::after { opacity: 1; }
+}
+
+/* ---- prefers-reduced-motion: assente in newland, aggiunto (report §7) ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

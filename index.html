@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autofficina Pollesel — Officina Citroën e multimarca a Mansuè (TV), dal 1973</title>
+  <meta name="description" content="Autofficina specializzata Citroën e multimarca dal 1973 a Mansuè (TV), tra Oderzo e Pordenone: tagliando, diagnosi elettronica, elettrauto, gommista, revisioni, cristalli. Auto nuove e usate.">
+  <link rel="icon" href="assets/brand/pollesel-wordmark.svg" type="image/svg+xml">
+  <script>
+    // Preloader solo al "primo ingresso" in home, come lo stato isHomeLoaderComplete della SPA newland:
+    // mostrato su caricamento diretto o reload, non quando si arriva da un link interno.
+    (function () {
+      var d = document.documentElement, show = true;
+      try {
+        var nav = performance.getEntriesByType('navigation')[0];
+        var internal = document.referrer && new URL(document.referrer).origin === location.origin;
+        if (internal && nav && nav.type !== 'reload') show = false;
+      } catch (e) {}
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) show = false;
+      d.dataset.homeLoader = show ? 'on' : 'off';
+    })();
+  </script>
+  <style>html[data-home-loader="off"] .preloader { display: none; }</style>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/lato-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/lato-700-latin.woff2" crossorigin>
+  <link rel="preload" as="image" media="(min-width: 769px)" fetchpriority="high" imagesizes="100vw" imagesrcset="assets/mock/img/hero-reel-h-poster-640.jpg 640w, assets/mock/img/hero-reel-h-poster-960.jpg 960w, assets/mock/img/hero-reel-h-poster-1280.jpg 1280w, assets/mock/img/hero-reel-h-poster-1920.jpg 1920w">
+  <link rel="preload" as="image" media="(max-width: 768px)" fetchpriority="high" imagesizes="100vw" imagesrcset="assets/mock/img/hero-reel-v-poster-540.jpg 540w, assets/mock/img/hero-reel-v-poster-1080.jpg 1080w">
+  <link rel="stylesheet" href="assets/vendor/lenis-1.2.3.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <script defer src="assets/vendor/lenis-1.2.3.min.js"></script>
+  <script defer src="assets/vendor/motion-12.5.0.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body>
+  <div class="preloader" data-preloader data-logo="assets/brand/pollesel-wordmark.svg" aria-hidden="true">
+    <div class="preloader__bg"></div>
+    <canvas></canvas>
+  </div>
+
+  <header>
+    <div id="header" class="site-header__bar" data-color="brand">
+      <div class="site-header__row">
+        <div class="site-header__left">
+          <a href="./" class="logo " aria-label="Autofficina Pollesel — home">
+            <span class="logo__line logo__spacer" aria-hidden="true"><span class="logo__mark"></span><span class="logo-dash"></span><span class="logo__year">1973</span></span>
+            <span class="logo__line logo__ink" aria-hidden="true"><span class="logo__mark"></span><span class="logo-dash"><span style="display:block"></span></span><span class="logo__year">1973</span></span>
+          </a>
+        </div>
+        <ul class="site-nav">
+          <li><a class="body" href="servizi/" data-label="Servizi"><span>Servizi</span></a></li>
+<li><a class="body" href="auto/" data-label="Auto in vendita"><span>Auto in vendita</span></a></li>
+<li><a class="body" href="contatti/" data-label="Contatti"><span>Contatti</span></a></li>
+<li><a class="body" href="tel:+390422741116" data-label="0422 741116"><span>0422 741116</span></a></li>
+        </ul>
+        <div class="burger-wrap">
+          <button class="burger" type="button" data-burger aria-expanded="false" aria-label="Apri / chiudi navigazione"><span></span><span></span></button>
+        </div>
+      </div>
+      <div class="spinner"></div>
+    </div>
+    <nav class="mobile-menu" data-mobile-menu aria-hidden="true">
+      <div class="mobile-menu__topbar"></div>
+      <div class="wrapper mobile-menu__inner">
+        <div class="mobile-menu__links">
+          <div><a class="body" href="servizi/">Servizi</a></div>
+<div><a class="body" href="auto/">Auto in vendita</a></div>
+<div><a class="body" href="contatti/">Contatti</a></div>
+<div><a class="body" href="tel:+390422741116">0422 741116</a></div>
+        </div>
+        <div class="footer-block mobile-menu__footer">
+          <div class="grid-default footer-block__top">
+            
+            <div class="callback callback--first">
+              <div class="callback__head">
+                <h3 class="caption-uppercase">Ti richiamiamo</h3>
+                <p class="body">Lascia il tuo numero, ti chiamiamo per fissare l’intervento:</p>
+              </div>
+              <div class="callback__body">
+                <form data-callback action="#" method="post">
+                  <input class="caption-large" type="tel" name="tel" required placeholder="Numero di telefono" aria-label="Numero di telefono" autocomplete="tel">
+                  <button class="caption-large" type="submit">Invia</button>
+                </form>
+                <p class="caption-large" data-callback-msg hidden></p>
+              </div>
+            </div>
+          </div>
+          <div class="grid-default footer-block__bottom">
+            <div class="footer-credits"><p class="caption-large">© 2026 Autofficina Pollesel S.n.c.<br>P.IVA 04419310265</p></div>
+            <div class="footer-links"><ul>
+              <li><a class="caption-large link-tertiary" href="https://www.google.it/maps/place/Via+Pordenone,+34,+31040+Mansu%C3%A8+TV/@45.8255737,12.5360213,17z" rel="noopener" target="_blank">Google Maps</a></li>
+              <li><a class="caption-large link-tertiary" href="tel:+390422741116">Chiama</a></li>
+              <li><a class="caption-large link-tertiary" href="mailto:info@pollesel.it">Scrivi</a></li>
+            </ul></div>
+            <div class="footer-menu">
+              <ul>
+                <li><a class="caption-large link-tertiary" href="privacy/">Privacy policy</a></li>
+                <li><a class="caption-large link-tertiary" href="cookie/">Cookie</a></li>
+              </ul>
+              <a class="footer-aside caption-large link-tertiary" href="https://www.citroen.it" rel="noopener" target="_blank">
+                <span class="footer-aside__note">Per conoscere la gamma Citroën, le novità e le promozioni in corso.</span>Citroën.it
+              </a>
+            </div>
+            <div class="footer-mobile-row">
+              <p class="caption-large">© 2026 Autofficina Pollesel S.n.c.</p>
+              <a class="caption-large link-tertiary" href="https://www.citroen.it" rel="noopener" target="_blank">Citroën.it</a>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-menu__close"><button class="caption-large" type="button" data-menu-close>Chiudi</button></div>
+      </div>
+    </nav>
+  </header>
+
+  <main data-page>
+    <h1 class="visually-hidden">Autofficina Pollesel — officina specializzata Citroën e multimarca a Mansuè (TV), dal 1973</h1>
+
+    <section class="hero" data-hero data-header-theme="transparent">
+      <div class="hero__media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/mock/img/hero-reel-v-poster-540.jpg 540w, assets/mock/img/hero-reel-v-poster-1080.jpg 1080w" sizes="100vw">
+          <img class="fill" src="assets/mock/img/hero-reel-h-poster-1920.jpg" srcset="assets/mock/img/hero-reel-h-poster-640.jpg 640w, assets/mock/img/hero-reel-h-poster-960.jpg 960w, assets/mock/img/hero-reel-h-poster-1280.jpg 1280w, assets/mock/img/hero-reel-h-poster-1920.jpg 1920w" sizes="100vw" alt="Officina Pollesel: lavorazioni sul ponte, diagnosi, gomme" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="fill" data-reel muted playsinline loop autoplay preload="auto" aria-hidden="true"
+          data-h-high="assets/mock/video/hero-reel-h-1080.mp4" data-h-low="assets/mock/video/hero-reel-h-540.mp4" data-h-poster="assets/mock/img/hero-reel-h-poster-1920.jpg"
+          data-v-high="assets/mock/video/hero-reel-v-1080.mp4" data-v-low="assets/mock/video/hero-reel-v-540.mp4" data-v-poster="assets/mock/img/hero-reel-v-poster-1080.jpg"></video>
+          <div class="media-layer is-hidden" data-hero-layer>
+            <img class="media-layer__poster fill fade-img" data-srcset="assets/mock/img/svc-tagliando-poster-640.jpg 640w, assets/mock/img/svc-tagliando-poster-960.jpg 960w, assets/mock/img/svc-tagliando-poster-1280.jpg 1280w, assets/mock/img/svc-tagliando-poster-1920.jpg 1920w" sizes="100vw" alt="" decoding="async">
+            <video class="media-layer__video fill" data-high="assets/mock/video/svc-tagliando-1080.mp4" data-low="assets/mock/video/svc-tagliando-540.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="media-layer is-hidden" data-hero-layer>
+            <img class="media-layer__poster fill fade-img" data-srcset="assets/mock/img/svc-diagnosi-poster-640.jpg 640w, assets/mock/img/svc-diagnosi-poster-960.jpg 960w, assets/mock/img/svc-diagnosi-poster-1280.jpg 1280w, assets/mock/img/svc-diagnosi-poster-1920.jpg 1920w" sizes="100vw" alt="" decoding="async">
+            <video class="media-layer__video fill" data-high="assets/mock/video/svc-diagnosi-1080.mp4" data-low="assets/mock/video/svc-diagnosi-540.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="media-layer is-hidden" data-hero-layer>
+            <img class="media-layer__poster fill fade-img" data-srcset="assets/mock/img/svc-elettrauto-poster-640.jpg 640w, assets/mock/img/svc-elettrauto-poster-960.jpg 960w, assets/mock/img/svc-elettrauto-poster-1280.jpg 1280w, assets/mock/img/svc-elettrauto-poster-1920.jpg 1920w" sizes="100vw" alt="" decoding="async">
+            <video class="media-layer__video fill" data-high="assets/mock/video/svc-elettrauto-1080.mp4" data-low="assets/mock/video/svc-elettrauto-540.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="media-layer is-hidden" data-hero-layer>
+            <img class="media-layer__poster fill fade-img" data-srcset="assets/mock/img/svc-gommista-poster-640.jpg 640w, assets/mock/img/svc-gommista-poster-960.jpg 960w, assets/mock/img/svc-gommista-poster-1280.jpg 1280w, assets/mock/img/svc-gommista-poster-1920.jpg 1920w" sizes="100vw" alt="" decoding="async">
+            <video class="media-layer__video fill" data-high="assets/mock/video/svc-gommista-1080.mp4" data-low="assets/mock/video/svc-gommista-540.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="media-layer is-hidden" data-hero-layer>
+            <img class="media-layer__poster fill fade-img" data-srcset="assets/mock/img/svc-revisioni-poster-640.jpg 640w, assets/mock/img/svc-revisioni-poster-960.jpg 960w, assets/mock/img/svc-revisioni-poster-1280.jpg 1280w, assets/mock/img/svc-revisioni-poster-1920.jpg 1920w" sizes="100vw" alt="" decoding="async">
+            <video class="media-layer__video fill" data-high="assets/mock/video/svc-revisioni-1080.mp4" data-low="assets/mock/video/svc-revisioni-540.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="media-layer is-hidden" data-hero-layer>
+            <img class="media-layer__poster fill fade-img" data-srcset="assets/mock/img/svc-cristalli-640.jpg 640w, assets/mock/img/svc-cristalli-960.jpg 960w, assets/mock/img/svc-cristalli-1280.jpg 1280w, assets/mock/img/svc-cristalli-1920.jpg 1920w, assets/mock/img/svc-cristalli-2560.jpg 2560w" sizes="100vw" alt="" decoding="async">
+          </div>
+      </div>
+      <div class="hero__veil"></div>
+      <div class="hero__content wrapper">
+        <div class="hero__inner">
+          <div class="grid-default"><h2 class="hero__label caption-uppercase">Servizi</h2></div>
+          <ul>
+              <li><a class="hero__item body-large grid-default" href="servizi/#tagliando" data-hero-item>
+                <p class="hero__cat">Officina</p>
+                <p class="hero__title"><span class="hero__name">Tagliando e manutenzione</span><span class="hero__alt">Manutenzione programmata, auto e furgoni</span></p>
+              </a></li>
+              <li><a class="hero__item body-large grid-default" href="servizi/#diagnosi" data-hero-item>
+                <p class="hero__cat">Elettronica</p>
+                <p class="hero__title"><span class="hero__name">Diagnosi elettronica</span><span class="hero__alt">Ufficiale Citroën e multimarca</span></p>
+              </a></li>
+              <li><a class="hero__item body-large grid-default" href="servizi/#elettrauto" data-hero-item>
+                <p class="hero__cat">Impianto elettrico</p>
+                <p class="hero__title"><span class="hero__name">Elettrauto</span><span class="hero__alt">Guasti elettrici, clima, accessori</span></p>
+              </a></li>
+              <li><a class="hero__item body-large grid-default" href="servizi/#gommista" data-hero-item>
+                <p class="hero__cat">Pneumatici</p>
+                <p class="hero__title"><span class="hero__name">Gommista</span><span class="hero__alt">Cambio gomme, equilibratura, assetto</span></p>
+              </a></li>
+              <li><a class="hero__item body-large grid-default" href="servizi/#revisioni" data-hero-item>
+                <p class="hero__cat">Controlli</p>
+                <p class="hero__title"><span class="hero__name">Revisioni</span><span class="hero__alt">Gas di scarico, freni, fari, assetto</span></p>
+              </a></li>
+              <li><a class="hero__item body-large grid-default" href="servizi/#cristalli" data-hero-item>
+                <p class="hero__cat">Carrozzeria</p>
+                <p class="hero__title"><span class="hero__name">Riparazione cristalli</span><span class="hero__alt">Parabrezza e vetri</span></p>
+              </a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div id="content" class="theme-section" data-background="white">
+      <div class="theme-section__track"><div class="theme-section__sticky"><div class="theme-section__bar"></div></div></div>
+
+      <div class="wrapper grid-default intro">
+        <p class="caption">Autofficina Pollesel è un’officina specializzata Citroën e multimarca a Mansuè, sulla provinciale Oderzo–Pordenone. Dal 1973.</p>
+      </div>
+
+      <section class="wrapper works">
+        <div class="works__frame">
+          <h2 class="caption-uppercase works__title">Auto in vendita</h2>
+          <div class="grid-default works__grid" data-work-grid>
+              <a class="work-item body" href="auto/auto-01/">
+                <div class="work-item__media">
+                  <img class="fill fade-img" src="assets/mock/img/auto-01-960.jpg" srcset="assets/mock/img/auto-01-640.jpg 640w, assets/mock/img/auto-01-960.jpg 960w, assets/mock/img/auto-01-1280.jpg 1280w, assets/mock/img/auto-01-1920.jpg 1920w" sizes="(min-width: 1024px) 17vw, 50vw" loading="lazy" decoding="async" alt="Coupé 2.0 benzina">
+                </div>
+                <div class="work-item__info grid-default body">
+                  <p>Usato selezionato</p>
+                  <h3>Coupé 2.0 benzina</h3>
+                  <p>2018 · 64.000 km · € 21.900</p>
+                  <p>Vedi</p>
+                </div>
+              </a>
+              <a class="work-item body" href="auto/auto-02/">
+                <div class="work-item__media">
+                  <img class="fill fade-img" src="assets/mock/img/auto-02-960.jpg" srcset="assets/mock/img/auto-02-640.jpg 640w, assets/mock/img/auto-02-960.jpg 960w, assets/mock/img/auto-02-1280.jpg 1280w, assets/mock/img/auto-02-1920.jpg 1920w" sizes="(min-width: 1024px) 17vw, 50vw" loading="lazy" decoding="async" alt="Compatta 1.5 diesel">
+                </div>
+                <div class="work-item__info grid-default body">
+                  <p>Usato selezionato</p>
+                  <h3>Compatta 1.5 diesel</h3>
+                  <p>2020 · 48.000 km · € 15.400</p>
+                  <p>Vedi</p>
+                </div>
+              </a>
+              <a class="work-item body" href="auto/auto-03/">
+                <div class="work-item__media">
+                  <img class="fill fade-img" src="assets/mock/img/auto-03-960.jpg" srcset="assets/mock/img/auto-03-640.jpg 640w, assets/mock/img/auto-03-960.jpg 960w, assets/mock/img/auto-03-1280.jpg 1280w, assets/mock/img/auto-03-1920.jpg 1920w" sizes="(min-width: 1024px) 17vw, 50vw" loading="lazy" decoding="async" alt="Cabriolet 4.2 benzina">
+                </div>
+                <div class="work-item__info grid-default body">
+                  <p>Usato selezionato</p>
+                  <h3>Cabriolet 4.2 benzina</h3>
+                  <p>2006 · 98.000 km · € 24.500</p>
+                  <p>Vedi</p>
+                </div>
+              </a>
+              <a class="work-item body" href="auto/auto-04/">
+                <div class="work-item__media">
+                  <img class="fill fade-img" src="assets/mock/img/auto-04-960.jpg" srcset="assets/mock/img/auto-04-640.jpg 640w, assets/mock/img/auto-04-960.jpg 960w, assets/mock/img/auto-04-1280.jpg 1280w, assets/mock/img/auto-04-1920.jpg 1920w" sizes="(min-width: 1024px) 17vw, 50vw" loading="lazy" decoding="async" alt="Coupé anni Sessanta, conservata">
+                </div>
+                <div class="work-item__info grid-default body">
+                  <p>Auto storica</p>
+                  <h3>Coupé anni Sessanta, conservata</h3>
+                  <p>1968 · trattativa riservata</p>
+                  <p>Vedi</p>
+                </div>
+              </a>
+              <a class="work-item body" href="auto/auto-05/">
+                <div class="work-item__media">
+                  <img class="fill fade-img" src="assets/mock/img/auto-05-960.jpg" srcset="assets/mock/img/auto-05-640.jpg 640w, assets/mock/img/auto-05-960.jpg 960w, assets/mock/img/auto-05-1280.jpg 1280w, assets/mock/img/auto-05-1920.jpg 1920w" sizes="(min-width: 1024px) 17vw, 50vw" loading="lazy" decoding="async" alt="Berlina 2.0 ibrida">
+                </div>
+                <div class="work-item__info grid-default body">
+                  <p>Usato selezionato</p>
+                  <h3>Berlina 2.0 ibrida</h3>
+                  <p>2021 · 37.000 km · € 23.800</p>
+                  <p>Vedi</p>
+                </div>
+              </a>
+              <a class="work-item body" href="auto/auto-06/">
+                <div class="work-item__media">
+                  <img class="fill fade-img" src="assets/mock/img/auto-06-960.jpg" srcset="assets/mock/img/auto-06-640.jpg 640w, assets/mock/img/auto-06-960.jpg 960w, assets/mock/img/auto-06-1280.jpg 1280w, assets/mock/img/auto-06-1920.jpg 1920w" sizes="(min-width: 1024px) 17vw, 50vw" loading="lazy" decoding="async" alt="Coupé 2.0 benzina">
+                </div>
+                <div class="work-item__info grid-default body">
+                  <p>Km 0</p>
+                  <h3>Coupé 2.0 benzina</h3>
+                  <p>2024 · 15 km · € 31.900</p>
+                  <p>Vedi</p>
+                </div>
+              </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrapper feature" data-feature>
+        <div class="grid-default feature__grid">
+          <a class="feature__image-link" href="news/cambio-gomme-invernali/" data-feature-link>
+            <div class="effect-image feature__image">
+              <img class="fill fade-img" src="assets/mock/img/promo-gomme-1280.jpg" srcset="assets/mock/img/promo-gomme-640.jpg 640w, assets/mock/img/promo-gomme-960.jpg 960w, assets/mock/img/promo-gomme-1280.jpg 1280w, assets/mock/img/promo-gomme-1920.jpg 1920w, assets/mock/img/promo-gomme-2400.jpg 2400w" sizes="(min-width: 1024px) 66vw, 100vw" loading="lazy" decoding="async" alt="Pneumatici invernali in magazzino">
+            </div>
+          </a>
+          <div class="feature__text">
+            <a class="feature__link link-secondary" href="news/cambio-gomme-invernali/" data-feature-link>
+              <h2 class="caption-uppercase feature__kicker">Promo</h2>
+              <div class="feature__meta">
+                <div class="feature__meta-row">
+                  <span class="caption">2 dicembre 2026</span>
+                  <span class="caption tag">Pneumatici <span class="tag__count">3</span></span>
+                </div>
+                <h2 class="heading">Cambio gomme invernali: prenota il tuo turno</h2>
+              </div>
+              <div class="feature__excerpt">
+                <p class="body">Dal 15 novembre al 15 aprile, su molte strade, servono pneumatici invernali o catene a bordo. Montaggio, equilibratura e custodia delle gomme estive.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-header-theme="transparent">
+    <div class="site-footer__bg">
+      <div class="site-footer__sticky">
+        <div class="media-layer" data-footer-layer>
+          <img class="media-layer__poster fill fade-img" src="assets/mock/img/footer-scintille-poster-1280.jpg" srcset="assets/mock/img/footer-scintille-poster-640.jpg 640w, assets/mock/img/footer-scintille-poster-960.jpg 960w, assets/mock/img/footer-scintille-poster-1280.jpg 1280w, assets/mock/img/footer-scintille-poster-1920.jpg 1920w" sizes="100vw" loading="lazy" decoding="async" alt="">
+          <video class="media-layer__video fill" data-high="assets/mock/video/footer-scintille-1080.mp4" data-low="assets/mock/video/footer-scintille-540.mp4" data-poster="assets/mock/img/footer-scintille-poster-1280.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="site-footer__veil"></div>
+      </div>
+    </div>
+    <div class="site-footer__content wrapper">
+      <div class="footer-block ">
+          <div class="grid-default footer-block__top">
+            <div class="location">
+              <div class="location__grid"><div class="location__col">
+                <h3 class="caption-uppercase">Mansuè (TV)</h3>
+                <address class="body">Via Pordenone, 34<br>31040 Mansuè (TV)</address>
+                <ul class="caption-large">
+                  <li><a class="link-tertiary" href="mailto:info@pollesel.it">info@pollesel.it</a></li>
+                  <li><a class="link-tertiary" href="tel:+390422741116">0422 741116</a></li>
+                </ul>
+              </div></div>
+            </div>
+            <div class="location">
+              <div class="location__grid"><div class="location__col">
+                <h3 class="caption-uppercase">Orari</h3>
+                <address class="body">Lun–Ven 08.00–12.00<br>14.00–18.30<br>Sabato 08.30–12.00</address>
+              </div></div>
+            </div>
+
+            <div class="callback">
+              <div class="callback__head">
+                <h3 class="caption-uppercase">Ti richiamiamo</h3>
+                <p class="body">Lascia il tuo numero, ti chiamiamo per fissare l’intervento:</p>
+              </div>
+              <div class="callback__body">
+                <form data-callback action="#" method="post">
+                  <input class="caption-large" type="tel" name="tel" required placeholder="Numero di telefono" aria-label="Numero di telefono" autocomplete="tel">
+                  <button class="caption-large" type="submit">Invia</button>
+                </form>
+                <p class="caption-large" data-callback-msg hidden></p>
+              </div>
+            </div>
+          </div>
+          <div class="grid-default footer-block__bottom">
+            <div class="footer-credits"><p class="caption-large">© 2026 Autofficina Pollesel S.n.c.<br>P.IVA 04419310265</p></div>
+            <div class="footer-links"><ul>
+              <li><a class="caption-large link-tertiary" href="https://www.google.it/maps/place/Via+Pordenone,+34,+31040+Mansu%C3%A8+TV/@45.8255737,12.5360213,17z" rel="noopener" target="_blank">Google Maps</a></li>
+              <li><a class="caption-large link-tertiary" href="tel:+390422741116">Chiama</a></li>
+              <li><a class="caption-large link-tertiary" href="mailto:info@pollesel.it">Scrivi</a></li>
+            </ul></div>
+            <div class="footer-menu">
+              <ul>
+                <li><a class="caption-large link-tertiary" href="privacy/">Privacy policy</a></li>
+                <li><a class="caption-large link-tertiary" href="cookie/">Cookie</a></li>
+              </ul>
+              <a class="footer-aside caption-large link-tertiary" href="https://www.citroen.it" rel="noopener" target="_blank">
+                <span class="footer-aside__note">Per conoscere la gamma Citroën, le novità e le promozioni in corso.</span>Citroën.it
+              </a>
+            </div>
+            <div class="footer-mobile-row">
+              <p class="caption-large">© 2026 Autofficina Pollesel S.n.c.</p>
+              <a class="caption-large link-tertiary" href="https://www.citroen.it" rel="noopener" target="_blank">Citroën.it</a>
+            </div>
+          </div>
+        </div>
+    </div>
+  </footer>
+</body>
+</html>
