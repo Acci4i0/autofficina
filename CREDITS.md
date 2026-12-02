@@ -2,47 +2,55 @@
 
 Tutti i file in `/assets/mock/` sono **segnaposto** da sostituire con foto e video reali dell'officina prima della consegna.
 
-**Licenza di tutti i file: [Pexels License](https://www.pexels.com/license/)**: uso gratuito, anche commerciale, attribuzione non obbligatoria. Non è consentito vendere copie non modificate né far intendere che le persone ritratte approvino Pollesel.
+**Licenza di tutti i file: [Pexels License](https://www.pexels.com/license/)**: uso gratuito, anche commerciale, attribuzione non obbligatoria. Non si possono vendere copie non modificate né far intendere che le persone ritratte approvino Pollesel.
 
-**Interventi su tutti i file:** stesso grading (contrasto 1.15, luminosità −0.05, saturazione 0.72, rosso ×1.03, blu ×0.95), ritaglio, ridimensionamento e ricodifica H.264. I loghi in evidenza e la targa sono stati coperti (indicato per ogni file).
+**Interventi su tutti i file:** grading leggero e uguale (contrasto 1.04, saturazione 0.95), ritaglio, ridimensionamento, ricodifica H.264. Le targhe leggibili sono sfocate (indicato per ogni file). I marchi Citroën, DS Automobiles e Peugeot sono visibili di proposito (richiesta del cliente).
 
 ## Video
 
 | File | Fonte | Note |
 |---|---|---|
-| `video/hero-reel-h-1080.mp4`, `-540.mp4`, `img/hero-reel-h-poster-*.jpg` | Montaggio di 6 clip da 3s: [4489806](https://www.pexels.com/video/4489806/) (4–7s), [18101989](https://www.pexels.com/video/18101989/) (0.5–3.5s), [14514405](https://www.pexels.com/video/14514405/) (2–5s), [8470290](https://www.pexels.com/video/8470290/) (3–6s), [8470299](https://www.pexels.com/video/8470299/) (4–7s), [14514414](https://www.pexels.com/video/14514414/) (1–4s) | orizzontale 16:9, 18s |
-| `video/hero-reel-v-1080.mp4`, `-540.mp4`, `img/hero-reel-v-poster-*.jpg` | Montaggio: [4489872](https://www.pexels.com/video/4489872/) (5–8.5s), [4489813](https://www.pexels.com/video/4489813/) (3–6.5s), [18104089](https://www.pexels.com/video/18104089/) (2–5.5s), [18102448](https://www.pexels.com/video/18102448/) (0–3s) | verticale 9:16, 13.5s, sorgenti native verticali |
-| `video/svc-tagliando-*.mp4` + poster | [14514790](https://www.pexels.com/video/14514790/) (0–6s) | |
-| `video/svc-diagnosi-*.mp4` + poster | [6870334](https://www.pexels.com/video/6870334/) (1–7s) | |
-| `video/svc-elettrauto-*.mp4` + poster | [32329377](https://www.pexels.com/video/32329377/) (2–8s) | |
-| `video/svc-gommista-*.mp4` + poster | [14514405](https://www.pexels.com/video/14514405/) (0–6s) | |
-| `video/svc-revisioni-*.mp4` + poster | [18101989](https://www.pexels.com/video/18101989/) (0–6s) | |
-| `video/footer-scintille-*.mp4` + poster | [8470299](https://www.pexels.com/video/8470299/) (0–10s) | |
+| `video/reel-h-1080.mp4`, `reel-h-540.mp4`, `img/reel-h-poster-*.jpg` | Montaggio: [30584488](https://www.pexels.com/video/30584488/) Citroën DS (0.2–5.4s), [12769429](https://www.pexels.com/video/12769429/) volante Peugeot (1–4s), [13802592](https://www.pexels.com/video/13802592/) guida in città su Peugeot (2–5s), [12769430](https://www.pexels.com/video/12769430/) cruscotto Peugeot (4–7s) | 16:9, 14.2s. Nel clip della DS si vede sullo sfondo un Maggiolino senza stemma visibile |
+| `video/reel-v-1080.mp4`, `reel-v-540.mp4`, `img/reel-v-poster-*.jpg` | Montaggio: [19923803](https://www.pexels.com/video/19923803/) Peugeot 208 su strada costiera (5–9s), [30225108](https://www.pexels.com/video/30225108/) fanali in showroom DS (13–16.5s), [39031945](https://www.pexels.com/video/39031945/) posteriore Peugeot (2.6–4.5s, senza targa), [34540856](https://www.pexels.com/video/34540856/) interni d'epoca (6–9.5s) | 9:16, sorgenti native verticali |
+
+Lo stesso reel è usato nell'apertura e nella fascia contatti.
 
 ## Foto
 
-| File | Fonte | Autore (da Pexels) | Note |
-|---|---|---|---|
-| `img/auto-01-*.jpg` | [28984433](https://www.pexels.com/photo/28984433/) | introspectivedsgn | coperti stemma sul cofano, scritta sullo spoiler e adesivo sul parabrezza |
-| `img/auto-02-*.jpg` | [29149456](https://www.pexels.com/photo/29149456/) | Luke Miller (bylukemiller) | |
-| `img/auto-03-*.jpg` | [9028761](https://www.pexels.com/photo/9028761/) | Chris F | |
-| `img/auto-04-*.jpg` | [40162167](https://www.pexels.com/photo/40162167/) | Quentin Martinez | targa e stemma posteriore sfocati |
-| `img/auto-05-*.jpg` | [9498776](https://www.pexels.com/photo/9498776/) | Bobby Nguyen | |
-| `img/auto-06-*.jpg` | [17245120](https://www.pexels.com/photo/17245120/) | introspectivedsgn | ritaglio 16:9 da verticale |
-| `img/promo-gomme-*.jpg` | [37002235](https://www.pexels.com/photo/37002235/) | (vedi pagina) | |
-| `img/svc-cristalli-*.jpg` | [29983191](https://www.pexels.com/photo/29983191/) | Kağan Karatay | coperto il logo del produttore sulla pistola termica; ritaglio 16:9 da verticale |
+| File | Fonte | Note |
+|---|---|---|
+| `img/chisiamo-ds-*.jpg` | [40907316](https://www.pexels.com/photo/40907316/) Citroën DS d'epoca | ritaglio 8:5 |
+| `img/car-ds7-*.jpg` | [17274770](https://www.pexels.com/photo/17274770/) DS 7 | 1:1 |
+| `img/car-208-*.jpg` | [18471356](https://www.pexels.com/photo/18471356/) Peugeot 208 | 1:1, targa sfocata |
+| `img/car-c3aircross-*.jpg` | [3953959](https://www.pexels.com/photo/3953959/) Citroën C3 Aircross | 1:1 |
+| `img/car-508-*.jpg` | [10358854](https://www.pexels.com/photo/10358854/) Peugeot 508 | 1:1 |
+| `img/car-rcz-*.jpg` | [19341583](https://www.pexels.com/photo/19341583/) Peugeot RCZ | 1:1, targa sfocata |
+| `img/car-ds-break-*.jpg` | [29372884](https://www.pexels.com/photo/29372884/) Citroën DS Break | 1:1, targa sfocata |
+| `img/tile-tagliando-*.jpg` | [8478215](https://www.pexels.com/photo/8478215/) | 4:3 |
+| `img/tile-auto-*.jpg` | [17274772](https://www.pexels.com/photo/17274772/) DS 7 | 4:3 |
+| `img/tile-storiche-*.jpg` | [9328725](https://www.pexels.com/photo/9328725/) Citroën DS | 4:3, targa sfocata |
+| `img/svc-tagliando-*.jpg` | [8478199](https://www.pexels.com/photo/8478199/) | 1:1 |
+| `img/svc-diagnosi-*.jpg` | fotogramma di [6870334](https://www.pexels.com/video/6870334/) | 1:1 |
+| `img/svc-cambio-*.jpg` | [8478243](https://www.pexels.com/photo/8478243/) | 1:1 |
+| `img/svc-elettrauto-*.jpg` | [8478214](https://www.pexels.com/photo/8478214/) | 1:1 |
+| `img/svc-gommista-*.jpg` | [41253565](https://www.pexels.com/photo/41253565/) | 1:1 |
+| `img/svc-freni-*.jpg` | fotogramma di [14514414](https://www.pexels.com/video/14514414/) | 1:1 |
+| `img/svc-revisioni-*.jpg` | [8478224](https://www.pexels.com/photo/8478224/) | 1:1 |
+| `img/svc-cristalli-*.jpg` | [11950155](https://www.pexels.com/photo/11950155/) | 1:1 |
+| `img/svc-restauro-*.jpg` | [39294325](https://www.pexels.com/photo/39294325/) Citroën 2CV | 1:1, targhe sfocate |
+
+Le foto `8478xxx` sono della stessa serie (stesso fotografo), quindi coerenti tra loro.
 
 ## Brand
 
 | File | Fonte |
 |---|---|
-| `assets/brand/pollesel-wordmark.svg` | Ricalco vettoriale (potrace) del PNG pubblicato su `m.pollesel.it/img/officina-pollesel-logo.png`. **Da sostituire con il file vettoriale originale del cliente.** |
-| `assets/brand/pollesel-wordmark.png` | PNG originale, ritagliato al contenuto |
-| `assets/fonts/lato-*.woff2` | Lato (Łukasz Dziedzic), [SIL Open Font License 1.1](https://openfontlicense.org), da Google Fonts |
+| `assets/brand/pollesel-wordmark.svg` | Ricalco vettoriale del PNG pubblicato su `m.pollesel.it`. **Da sostituire con il file vettoriale originale.** |
+| `assets/brand/pollesel-wordmark.png` | PNG originale, ritagliato |
+| `assets/fonts/lato-*.woff2` | Lato, [SIL Open Font License 1.1](https://openfontlicense.org), da Google Fonts |
 
 ## Librerie
 
-| File | Licenza |
-|---|---|
-| `assets/vendor/lenis-1.2.3.min.js`, `lenis-1.2.3.css` | MIT (darkroom.engineering) |
-| `assets/vendor/motion-12.5.0.js` | MIT (Motion / Framer) |
+| File | Licenza | Uso |
+|---|---|---|
+| `assets/vendor/motion-12.5.0.js` | MIT | solo per l'apertura (preloader in stile newland) |

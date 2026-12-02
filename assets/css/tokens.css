@@ -24,26 +24,32 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root {
-  /* Colori: ruoli newland → valori Pollesel */
-  --color-brand: #d10029;      /* newland --color-blue #437fd3 */
-  --color-black: #111010;      /* newland */
-  --color-white: #fff;         /* newland */
-  --color-light-grey: #f1eeee; /* newland */
-  --color-dark-grey: #7c7a7a;  /* newland */
+  /* Palette Porsche (misurata su porsche.com/italy) */
+  --c-dark: #010205;
+  --c-light: #fff;
+  --c-text-on-dark: #fbfcff;
+  --c-muted-on-dark: rgba(246, 246, 248, 0.67);
+  --c-muted: #6b6d70;
+  --c-surface: #eeeff2;
+  --c-glass: rgba(156, 156, 159, 0.3);   /* CTA e tag sopra media: + backdrop-filter blur(32px) */
+  --preloader-fill: var(--c-dark);       /* preloader newland mantenuto, ricolorato */
 
-  /* Font: newland usa sans + mono; Pollesel ha solo Lato (vedi report §5) */
   --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
-  --font-mono-role: "Lato", ui-sans-serif, system-ui, sans-serif;
 
-  /* Curve trovate nei bundle newland */
-  --ease-out: cubic-bezier(0, 0, 0.58, 1);              /* CSS --ease-out + Motion [0,0,.58,1] */
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);          /* CSS --ease-in-out / default Tailwind */
-  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);         /* --default-transition-timing-function */
-  --ease-quart: cubic-bezier(0.77, 0, 0.175, 1);        /* preloader, nav roll, fade Culture */
+  /* Curve Porsche */
+  --ease-in: cubic-bezier(0, 0, .2, 1);       /* entrate (HomeStage, CarRange, Teaser, ShopFeed) */
+  --ease-base: cubic-bezier(.4, 0, .5, 1);    /* cambi colore, scroll indicator */
+  --ease-quart: cubic-bezier(0.77, 0, 0.175, 1); /* solo preloader newland */
 
-  /* Layout */
-  --wrapper: 1.6rem;
-  --gap: 1.6rem;
-  --header-h: 4rem;   /* py 0.5rem ×2 + line-height 3.0rem */
+  /* Spaziature fluide del Porsche Design System */
+  --gap: clamp(16px, 1.25vw + 12px, 36px);
+  --sp-m: clamp(32px, 2.75vw + 23px, 76px);
+  --sp-l: clamp(48px, 3vw + 38px, 96px);
+  --sp-xl: clamp(80px, 7.5vw + 56px, 200px);
   --scrollbarWidth: 0px;
+  /* Griglia: margine "extended" + 14 colonne; "basic" = extended + 1 colonna */
+  --ext: max(22px, 10.625vw - 12px);
+  --col: calc((100vw - var(--scrollbarWidth) - 2 * var(--ext) - 13 * var(--gap)) / 14);
+  --basic: var(--ext);
 }
+@media (min-width: 1000px) { :root { --basic: calc(var(--ext) + var(--col) + var(--gap)); } }

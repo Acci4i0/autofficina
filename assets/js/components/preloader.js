@@ -54,7 +54,7 @@ export function initPreloader(root, onComplete) {
     w.fill();
     const cw = gh * (c.width / c.height);
     w.drawImage(c, W / 2 + d / 2 + 12 * m, gy, cw, gh);
-    l.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--color-brand').trim() || '#d10029';
+    l.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--preloader-fill').trim() || '#010205';
     l.fillRect(0, 0, W, H);
     l.globalCompositeOperation = 'destination-out';
     l.drawImage(f, 0, 0, W, H);
