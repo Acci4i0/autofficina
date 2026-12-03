@@ -34,6 +34,7 @@
   --c-muted-on-dark: rgba(246, 246, 248, 0.67);
   --c-muted: #6b6d70;
   --c-surface: #eeeff2;
+  --c-accent: #f2a23c;                  /* accento Pollesel (ambra): fa la parte del blu newland nell'hero e la luce dell'orizzonte */
   --c-glass: rgba(156, 156, 159, 0.3);   /* CTA e tag sopra media: + backdrop-filter blur(32px) */
   --preloader-fill: var(--c-dark);       /* preloader newland mantenuto, ricolorato */
 

@@ -14,7 +14,12 @@ export function initHeader() {
   let scrolled = null;
 
   const update = () => {
-    const s = window.scrollY > window.innerHeight * 1;
+    // Vibrolux: scrollY > innerHeight × 1. L'hero newland è alto 100svh − 64px: il limite scende alla fine dell'hero
+    // meno il fondo del logo, altrimenti il logo bianco passerebbe sulla fascia bianca prima di sparire
+    const hero = document.querySelector('[data-hero]');
+    const logo = header.querySelector('.site-header__logo');
+    const limit = hero && logo ? Math.min(window.innerHeight, hero.offsetHeight - logo.getBoundingClientRect().bottom) : window.innerHeight;
+    const s = window.scrollY > limit;
     if (s !== scrolled) {
       scrolled = s;
       header.classList.toggle('is-scrolled', s);

@@ -2,22 +2,27 @@
 
 Reference: porsche.com/italy (analisi in `docs/FASE1B-PORSCHE.md`). Apertura mantenuta da newland su richiesta (preloader canvas con il logo che si apre), ricolorata col nero Porsche `#010205`.
 
-## Struttura (aggiornata dopo il feedback del 3 dicembre)
+## Struttura (aggiornata dopo il feedback del 3 dicembre, secondo giro)
 
 | # | Sezione | Modello | Motion |
 |---|---|---|---|
 | 0 | Apertura | newland, preloader `k()` | barra 120m→viewport 1.2s + 0.5s, poi altezza 1.2s, `cubic-bezier(.77,0,.175,1)` |
-| — | Header: logo POLLESEL—1973 a sinistra, riquadro a destra (Servizi · Chi siamo · Contatti · telefono · Prenota) | Vibrolux `Header` | vedi sotto |
-| 1 | Stage: reel + titolo + CTA | Porsche HomeStage | titolo 1.2s `cubic-bezier(0,0,.2,1)` da +40px; CTA e pausa .4s ritardo .6s da +12px; freccia "scorri" dopo 2s; pulsante pausa. **Tile sotto lo stage rimosse** |
-| 2 | Chi siamo, centrata (margini uguali) | Porsche EnhancedFinder | statico |
-| 3 | Servizi: 10 schede a coppie | Porsche CarRange (ex "Auto in vendita") | sfondo a `#010205` in 1.2s `cubic-bezier(.4,0,.5,1)`; schede .6s da +30px; coppie 55% / 45% in .6s; CTA show 1.2s / hide .4s; carosello mobile (barretta 0.6s, avanzamento 9.5s). **Griglia servizi a tile rimossa**; la vendita auto è una delle 10 schede |
-| 4 | Fascia contatti con lo stesso reel | Porsche ShopFeed banner | titolo 1.2s da +40px; video caricato in vista |
-| 5 | Footer | Vibrolux `Footer` | vedi sotto |
+| — | Header: logo POLLESEL—1973 a sinistra, riquadro a destra (Servizi · Chi siamo · Contatti · Prenota, **senza telefono**) | Vibrolux `Header` | vedi sotto |
+| 1 | Hero: reel a tutto schermo meno 64px, lista dei 6 servizi sopra il video | newland 38463 + 44083 | parallax −30% → +30%; hover su una voce: sfondo sostituito subito dalla foto del servizio, voce nel colore d'accento, categoria a sinistra, titolo sostituito dalla riga alternativa (nessuna transizione) |
+| 2 | Intro nella fascia bianca sotto l'hero, in basso a sinistra | newland `.intro` | statica |
+| 3 | Chi siamo: descrizione dal sito originale, telefono e indirizzo con link a Google Maps | Vibrolux `/azienda/` "In numeri" (`Horizon` + `Stats`) | shader WebGL2: il nero sale dal basso con il bordo illuminato, la curva si appiattisce salendo (raggio 1.6 → 20 × larghezza, potenza 2), luce alta 0.6 × la fascia bianca; testi: occhiello, poi voci sfalsate (ritardo 0.1s, passo 0.25s), poi colonna (ritardo 0.3s), tutti da `y 40`, 0.75s power4.out, agganciati dopo 500ms |
+| 4 | Servizi: 6 schede in 2 file da 3 | Porsche CarRange | sfondo a `#010205` in 1.2s; schede .6s da +30px; in hover la scheda va al 40% della fila e le altre due al 30%, width .6s; CTA show 1.2s / hide .4s; carosello mobile invariato |
+| 5 | Fascia contatti con lo stesso reel | Porsche ShopFeed banner | titolo 1.2s da +40px |
+| 6 | Footer | Vibrolux `Footer` | vedi sotto |
+
+I 6 servizi sono i sei principali del sito originale (`m.pollesel.it/servizi.html`): tagliando, diagnosi, cambio automatico, revisioni, restauro, gommista. Elettrauto, freni, clima e ricambi sono nelle descrizioni; l'elenco completo (10 voci, comprese cristalli e vendita auto) resta nel footer.
+
+**Colore d'accento:** ambra `#f2a23c` (`--c-accent`), scelto da me al posto del blu newland. Il rosso del logo Pollesel (`#d10029`) era stato escluso. Usato per l'etichetta e la voce attiva dell'hero e come sfumatura della luce dell'orizzonte in "Chi siamo".
 
 ### Header (Vibrolux)
 
 - `position: fixed`, padding 36px; riquadro: radius 16px, `hsla(0,0%,9%,.5)` + `blur(25px)`, min-width 600px, altezza 44px, gap 60px, testo 14px; in hover sulle voci le altre diventano `#b9bec6` (.5s).
-- `isScrolled` quando `scrollY > innerHeight × 1`: il logo a sinistra sparisce (.25s) e il logo entra nel riquadro, `x 4rem → 0`, opacità 0 → 1, 0.5s power4.out.
+- `isScrolled` quando `scrollY > innerHeight × 1` (qui: la fine dell'hero meno il fondo del logo, vedi approssimazioni): il logo a sinistra sparisce (.25s) e il logo entra nel riquadro, `x 4rem → 0`, opacità 0 → 1, 0.5s power4.out.
 - `inFooter` quando il top del footer è sopra `0.5 × innerHeight`: il riquadro si nasconde (.35s).
 - Sotto 1000px: riquadro ridotto con pulsante menu, che apre il menu a schermo intero di newland.
 - La voce "Auto in vendita" non c'è più perché quella sezione ora sono i servizi.
@@ -46,6 +51,22 @@ Trigger: IntersectionObserver `rootMargin: -80px 0px`, classe aggiunta una volta
 | Menu mobile | si apre e si richiude | ok (corretto un bug: il menu copriva il pulsante di chiusura) |
 | Console / 404 | — | nessun errore, nessuna risposta ≥400 |
 
+## Misurato dopo il secondo giro di feedback (Playwright, 1440×900 e 390×844)
+
+| Comportamento | Atteso | Misurato |
+|---|---|---|
+| Voci del riquadro | niente telefono | Servizi · Chi siamo · Contatti (+ Prenota) |
+| Altezza hero | `100svh − 64px` | 836 px su 900 |
+| Lista servizi | 6 voci, etichetta dalla colonna 13 di 24 | 6 voci, etichetta a 728 px |
+| Intro | sotto l'hero, a sinistra | top 844 px, left 16 px |
+| Hover su una voce | layer del servizio, reel nascosto, voce `#f2a23c`, categoria e riga alternativa visibili | come atteso (`000100`, reel nascosto, `rgb(242, 162, 60)`) |
+| Parallax | 0% in cima, cresce con lo scroll | `translateY(13.33%)` a scrollY 400 |
+| Chi siamo | WebGL attivo, testi visibili, telefono e Maps | WebGL on, opacità 1 ovunque, `tel:+390422741116` e link a Google Maps |
+| Schede servizi | 6, due file da 3; hover 40/30/30 | 6; prima fila 528 · 396 · 396 px in hover, seconda 440 × 3 |
+| Mobile | reel verticale, nessun layer caricato, testi di Chi siamo visibili | `reel-v-540.mp4`, 0 layer, opacità 1 |
+| Movimento ridotto | niente apertura, parallax, video; testi subito visibili | come atteso |
+| Console / 404 | — | nessun errore, nessuna risposta ≥400 (desktop e mobile) |
+
 ## Misurato dopo il feedback del 3 dicembre (Playwright, 1440×900 e 390×844)
 
 | Comportamento | Atteso | Misurato |
@@ -70,3 +91,8 @@ Trigger: IntersectionObserver `rootMargin: -80px 0px`, classe aggiunta una volta
 6. **Tile auto senza video in hover**: Porsche fa partire un video, qui ci sono solo foto.
 7. **Tipografia**: dimensioni misurate a 1440px e rese fluide con `clamp`; il font è Lato (Porsche Next non è utilizzabile).
 8. **Scrub del logo nel footer**: Vibrolux usa GSAP ScrollTrigger con `scrub: 1.5`; qui lo stesso ritardo è reso con un inseguimento esponenziale (costante 0.5s, ~1.5s per arrivare a destinazione). Il trattino del logo Pollesel prende il ruolo del cerchio di Vibrolux.
+9. **Hero newland con foto**: in newland ogni voce ha un video; qui ogni servizio ha una foto (stesso swap istantaneo, preparate al primo ingresso del puntatore). La foto della diagnosi arriva solo a 960px.
+10. **Sfumatura sul video dell'hero e pulsante pausa**: non ci sono in newland; servono per leggere la lista bianca e per poter fermare un video in autoplay.
+11. **Logo dell'header**: Vibrolux lo nasconde dopo uno schermo; qui l'hero è alto 64px in meno, quindi sparisce alla fine dell'hero, prima di passare sulla fascia bianca.
+12. **Schede a tre**: Porsche allarga una coppia 55/45; su file da tre ho tenuto la stessa logica con 40/30/30.
+13. **Chi siamo**: lo shader e i tempi sono quelli di Vibrolux; cambiano i colori (nero Porsche, grigi del footer, ambra al posto del blu Vibrolux) e il carattere (Lato 700 al posto del Vibrolux Display). Al posto delle cifre ci sono telefono e indirizzo.

@@ -1,7 +1,8 @@
-// Auto in vendita, porting di CarRange / DesktopCarRange / DesktopCarRangeTile / MobileCarRange (porsche.com).
+// Servizi, porting di CarRange / DesktopCarRange / DesktopCarRangeTile / MobileCarRange (porsche.com).
 import { canHover, isReduced } from '../core/env.js';
 import { applyClassWhenScrollInto } from '../core/reveal.js';
 
+const PER_ROW = 3;
 const RESIZE_MS = 150; // DesktopCarRange: X = 150, transizioni sospese durante il resize
 
 export function initCars(section) {
@@ -15,13 +16,13 @@ export function initCars(section) {
   const io = new IntersectionObserver(([e]) => { section.classList.toggle('is-dark', e.isIntersecting); }, { rootMargin: '-45% 0px -45% 0px' });
   io.observe(section);
 
-  // Desktop: tile a coppie, in hover 55% e la "sorella" 45%, width .6s
+  // Desktop: Porsche usa coppie (55% / 45%); qui file da 3: in hover 40%, le altre due della fila 30%, width .6s
   const wrap = section.querySelector('.cars__wrap');
   if (wrap) {
     const tiles = [...wrap.querySelectorAll('.car')];
     const setHover = (n) => tiles.forEach((t, i) => {
       t.classList.toggle('is-hovered', i === n);
-      t.classList.toggle('is-shrunk', n !== null && i === (n ^ 1));
+      t.classList.toggle('is-shrunk', n !== null && i !== n && Math.floor(i / PER_ROW) === Math.floor(n / PER_ROW));
       t.querySelectorAll('.car__cta').forEach((c) => {
         if (n === null) { if (c.classList.contains('is-show')) { c.classList.remove('is-show'); c.classList.add('is-hide'); } }
         else if (i === n) { c.classList.remove('is-hide'); c.classList.add('is-show'); }
@@ -43,7 +44,7 @@ export function initCars(section) {
   if (track && pag) {
     const slides = [...track.children];
     const dots = slides.map((_, i) => {
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Auto ${i + 1} di ${slides.length}`);
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Servizio ${i + 1} di ${slides.length}`);
       b.appendChild(document.createElement('span')); pag.appendChild(b);
       b.addEventListener('click', () => go(i, true)); return b;
     });
