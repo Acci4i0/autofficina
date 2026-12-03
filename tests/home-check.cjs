@@ -18,6 +18,7 @@ async function run(name, opts, fn) {
   await run('desktop-1440', { viewport: { width: 1440, height: 900 } }, async (page) => {
     await page.goto(BASE, { waitUntil: 'domcontentloaded' }); await sleep(4200);
     log('header:', await page.evaluate(() => { const l = document.querySelector('.site-header__logo').getBoundingClientRect(); const p = document.querySelector('.pill--desktop').getBoundingClientRect(); return { logoLeft: Math.round(l.left), logoTop: Math.round(l.top), pillRight: Math.round(innerWidth - p.right), pillTop: Math.round(p.top), pillW: Math.round(p.width), pillH: Math.round(p.height) }; }));
+    log('font e rosso:', await page.evaluate(() => ({ body: getComputedStyle(document.body).fontFamily.split(',')[0], archivoCaricato: document.fonts.check('500 16px Archivo'), prenota: getComputedStyle(document.querySelector('.pill__cta')).backgroundColor, trattino: getComputedStyle(document.querySelector('.site-header__logo .logo__ink .logo-dash > span')).backgroundColor, etichettaHero: getComputedStyle(document.querySelector('.hero__label')).color, marchiIntro: [...document.querySelectorAll('.intro__brands svg')].map((v) => v.getAttribute('aria-label')).join(', ') })));
     log('voci del riquadro (senza telefono):', await page.evaluate(() => [...document.querySelectorAll('.pill__item')].map((a) => a.textContent).join(' | ')));
     log('hero:', await page.evaluate(() => { const h = document.querySelector('[data-hero]').getBoundingClientRect(); const i = document.querySelector('.intro p').getBoundingClientRect(); const l = document.querySelector('.hero__label').getBoundingClientRect(); return { altezza: Math.round(h.height), atteso: innerHeight - 64, voci: document.querySelectorAll('[data-hero-item]').length, labelLeft: Math.round(l.left), introTop: Math.round(i.top), introLeft: Math.round(i.left), reel: document.querySelector('[data-reel]').currentSrc.split('/').pop() }; }));
     await page.screenshot({ path: `${OUT}/d-stage.png` });
@@ -59,5 +60,8 @@ async function run(name, opts, fn) {
     await page.screenshot({ path: `${OUT}/m-about.png` });
     await page.evaluate(() => document.querySelector('.cars__track').scrollIntoView()); await sleep(1200); await page.screenshot({ path: `${OUT}/m-services.png` });
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await sleep(3500); await page.screenshot({ path: `${OUT}/m-footer.png` });
+    log('m footer:', await page.evaluate(() => ({ colonne: getComputedStyle(document.querySelector('.f-nav')).gridTemplateColumns, fuoriSchermo: [...document.querySelectorAll('.f-link')].filter((l) => l.getBoundingClientRect().right > innerWidth).length, vociSuDueRighe: [...document.querySelectorAll('.f-link')].filter((l) => l.getBoundingClientRect().height > 20).length })));
+    const pos = page.locator('a[data-confirm]'); await pos.tap(); await sleep(100);
+    log('m posizione al primo tocco:', await pos.textContent(), '· pagina ancora qui:', page.url().startsWith(BASE));
   });
 })();

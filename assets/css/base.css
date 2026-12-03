@@ -20,8 +20,8 @@ h1, h2, h3, p { font-size: inherit; font-weight: inherit; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Tipografia (p-display 72.5/87.6 · p-heading 33.2/43.4 · p-text large 20.3/28.8 · body 16/24 · small 14) */
-.t-display { font-size: clamp(36px, 4.2vw + 12px, 88px); line-height: 1.208; font-weight: 400; letter-spacing: -0.01em; }
-.t-heading { font-size: clamp(24px, 1.5vw + 11.6px, 40px); line-height: 1.306; font-weight: 400; }
+.t-display { font-size: clamp(34px, 3.9vw + 11px, 80px); line-height: 1.1; font-weight: 500; font-stretch: 112.5%; letter-spacing: -0.025em; }
+.t-heading { font-size: clamp(22px, 1.4vw + 11px, 38px); line-height: 1.2; font-weight: 500; font-stretch: 112.5%; letter-spacing: -0.015em; }
 .t-large { font-size: clamp(17px, 0.35vw + 15.26px, 22px); line-height: 1.42; }
 .t-body { font-size: 16px; line-height: 1.5; }
 .t-small { font-size: 14px; line-height: 1.55; }
@@ -35,7 +35,7 @@ h1, h2, h3, p { font-size: inherit; font-weight: inherit; }
 /* Pulsanti (p-link): h 56, padding 16/28, raggio 12px */
 .btn {
   display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 16px 28px; border-radius: 12px;
-  font-size: 16px; line-height: 24px; white-space: nowrap;
+  font-size: 15px; line-height: 24px; font-weight: 500; white-space: nowrap;
   transition: background-color .25s var(--ease-base), color .25s var(--ease-base);
 }
 .btn--glass { background: var(--c-glass); color: var(--c-text-on-dark); -webkit-backdrop-filter: blur(32px); backdrop-filter: blur(32px); }

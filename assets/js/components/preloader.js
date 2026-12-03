@@ -1,24 +1,11 @@
 // Porting 1:1 di 67914 k() (preloader canvas della home newland).
-// Differenze dichiarate: le due immagini sono il wordmark POLLESEL (sinistra) e "1973" (destra),
+// Differenze dichiarate: le due immagini sono il wordmark POLLESEL (sinistra) e "1973" in Archivo (destra),
 // fill rosso brand al posto di #437fd3. Matematica, durate e curve invariate.
 import { EASE } from '../core/env.js';
 
 const LOGO_BOX = 107;   // newland: altezza box SVG logo-new/logo-land (269×107 / 270×107)
 const GLYPH_H = 76;     // altezza lettere = x-height del wordmark newland (76/107 del box), vedi report
 const WORD_RATIO = 508 / 42; // viewBox del wordmark Pollesel ricalcato
-
-function makeYear() {
-  // "1973" in Lato 700 su canvas, ritagliato alle lettere (come un'immagine di logo)
-  const fs = 400, c = document.createElement('canvas'), x = c.getContext('2d');
-  x.font = `700 ${fs}px Lato`;
-  const m = x.measureText('1973');
-  const w = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
-  const h = Math.ceil(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent);
-  c.width = w; c.height = h;
-  x.font = `700 ${fs}px Lato`; x.fillStyle = '#000'; x.textBaseline = 'alphabetic';
-  x.fillText('1973', m.actualBoundingBoxLeft, m.actualBoundingBoxAscent);
-  return c;
-}
 
 export function initPreloader(root, onComplete) {
   if (!root || document.documentElement.dataset.homeLoader !== 'on') { root && root.remove(); onComplete && onComplete(); return; }
@@ -74,7 +61,8 @@ export function initPreloader(root, onComplete) {
 
   o.onload = () => { iLoaded = true; x(); };
   o.src = root.dataset.logo;
-  (document.fonts ? document.fonts.load('700 100px Lato') : Promise.resolve()).then(() => {
-    c = makeYear(); aLoaded = true; x();
-  });
+  // "1973" in Archivo Expanded Bold, come immagine SVG (newland carica logo-land.svg allo stesso modo)
+  const yr = new Image();
+  yr.onload = () => { c = yr; aLoaded = true; x(); };
+  yr.src = root.dataset.year;
 }

@@ -39,12 +39,17 @@ Le foto `8478xxx` sono della stessa serie (stesso fotografo), quindi coerenti tr
 |---|---|
 | `assets/brand/pollesel-wordmark.svg` | Ricalco vettoriale del PNG pubblicato su `m.pollesel.it`. **Da sostituire con il file vettoriale originale.** |
 | `assets/brand/pollesel-wordmark.png` | PNG originale, ritagliato |
-| `assets/brand/pollesel-1973-letters.svg` | Logo del footer: lettere del ricalco separate una per una + cifre "1973" in Lato Bold convertite in tracciati (fontTools) |
-| `assets/fonts/lato-*.woff2` | Lato, [SIL Open Font License 1.1](https://openfontlicense.org), da Google Fonts |
-| `assets/fonts/martian-mono-latin.woff2` | Martian Mono, [SIL Open Font License 1.1](https://openfontlicense.org), da Google Fonts (footer e pulsante Prenota, come Vibrolux) |
+| `assets/brand/pollesel-1973-letters.svg` | Logo del footer: lettere del ricalco separate una per una + cifre "1973" in Archivo Expanded Bold convertite in tracciati (fontTools) |
+| `assets/brand/pollesel-1973-year.svg` | "1973" in Archivo Expanded Bold, tracciati, per il preloader |
+| `assets/brand/partners/citroen.svg` | Logo Citroën 2022, da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Citroen_2022.svg) (logo testuale in pubblico dominio, **marchio registrato** Stellantis). Ripulito e reso monocromatico |
+| `assets/brand/partners/ds-automobiles.svg` | Logotipo DS Automobiles 2025, da [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DS_Automobiles_2025_wordmark.svg) (pubblico dominio, **marchio registrato** Stellantis). Ripulito e reso monocromatico |
+| `assets/brand/partners/eurorepar.svg` | Logo Eurorepar Car Service ricalcato in vettoriale dall'immagine pubblicata su eurorepar.it (**marchio registrato**). Da sostituire con il file ufficiale della rete |
+| `assets/fonts/archivo-var-*.woff2` | Archivo (Omnibus-Type), variabile, [SIL Open Font License 1.1](https://openfontlicense.org), da Google Fonts. Unico carattere del sito |
 
 ## Librerie
 
 | File | Licenza | Uso |
 |---|---|---|
 | `assets/vendor/motion-12.5.0.js` | MIT | apertura (preloader in stile newland), entrata del logo nel riquadro dell'header, colonne del footer |
+
+I marchi Citroën, DS Automobiles ed Eurorepar sono usati per indicare la specializzazione e l'appartenenza alla rete di assistenza, come sul sito attuale dell'officina. Prima della pubblicazione conviene chiedere i file ufficiali e le regole d'uso ai rispettivi programmi partner.

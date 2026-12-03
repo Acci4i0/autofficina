@@ -17,7 +17,11 @@ Reference: porsche.com/italy (analisi in `docs/FASE1B-PORSCHE.md`). Apertura man
 
 I 6 servizi sono i sei principali del sito originale (`m.pollesel.it/servizi.html`): tagliando, diagnosi, cambio automatico, revisioni, restauro, gommista. Elettrauto, freni, clima e ricambi sono nelle descrizioni; l'elenco completo (10 voci, comprese cristalli e vendita auto) resta nel footer.
 
-**Colore d'accento:** ambra `#f2a23c` (`--c-accent`), scelto da me al posto del blu newland. Il rosso del logo Pollesel (`#d10029`) era stato escluso. Usato per l'etichetta e la voce attiva dell'hero e come sfumatura della luce dell'orizzonte in "Chi siamo".
+**Colori:** nero `#010205`, bianco e, come terzo colore, il rosso del wordmark Pollesel `#d10029` (`--c-red`), usato poco: trattino del logo (header, riquadro, footer), etichetta e voce attiva dell'hero, quadratino delle etichette, pulsante Prenota, hover dei link del footer, sfumatura ai lati della luce dell'orizzonte. Sostituisce l'ambra, che compariva solo nell'hero.
+
+**Carattere:** una sola famiglia, Archivo (variabile, peso 100–900, larghezza 62–125%), al posto di Lato e Martian Mono. Testo a larghezza normale; titoli a 112.5%; etichette maiuscole, footer, pulsante Prenota e "1973" del logo a 125% (Expanded). Le cifre "1973" del logo nel footer e del preloader sono tracciati di Archivo Expanded Bold, alti quanto le lettere di POLLESEL. Sui telefoni l'indice del footer torna a larghezza normale per stare su due colonne in 366px.
+
+**Marchi:** Citroën, DS Automobiles e la rete Eurorepar, monocromatici, nella fascia bianca sotto l'hero (a destra dell'intro) e in "Chi siamo", nell'angolo in basso a sinistra dove Vibrolux mette il quadrato di `Stats`.
 
 ### Header (Vibrolux)
 
@@ -29,7 +33,7 @@ I 6 servizi sono i sei principali del sito originale (`m.pollesel.it/servizi.htm
 
 ### Footer (Vibrolux)
 
-- Martian Mono maiuscolo 12px; indice in 4 colonne numerate (1.x pagine, 2.x servizi, 3.x contatti e orari, 4.x dati legali); colophon che in hover scambia copyright e crediti.
+- Archivo Expanded maiuscolo 12px (Vibrolux: Martian Mono); indice in 4 colonne numerate (1.x pagine, 2.x 7 servizi, 3.x telefono, email, posizione con doppio tocco, 4.x orari e dati legali); colophon che in hover scambia copyright e crediti.
 - Colonne: da `y 40`, opacità 0, 0.75s power4.out, ritardo 0.2s, sfalsate di 0.1s, una volta quando il footer entra in vista.
 - Logo a tutta larghezza legato allo scroll (da "top bottom" a fine pagina): trattino `scale 0 → 1`, 0.35s back.out(1.7) a 0; lettere e cifre `translateY 44 → 0`, 0.3s power3.out, sfalsate di 0.012s ciascuna, da 0.35s.
 
@@ -49,6 +53,17 @@ Trigger: IntersectionObserver `rootMargin: -80px 0px`, classe aggiunta una volta
 | Video | 1080p desktop, verticale 540p mobile | `reel-h-1080.mp4`, `reel-v-540.mp4` in riproduzione |
 | Carosello mobile | primo pallino selezionato e in avanzamento | `is-selected is-running` |
 | Menu mobile | si apre e si richiude | ok (corretto un bug: il menu copriva il pulsante di chiusura) |
+| Console / 404 | — | nessun errore, nessuna risposta ≥400 |
+
+## Misurato dopo il terzo giro di feedback (Playwright, 1440×900 e 390×844)
+
+| Comportamento | Atteso | Misurato |
+|---|---|---|
+| Carattere | Archivo ovunque | `Archivo`, caricato |
+| Rosso terziario | Prenota, trattino del logo, voce attiva | `rgb(209, 0, 41)` su tutti e tre |
+| Marchi | Citroën, DS Automobiles, Eurorepar | presenti nell'intro e in Chi siamo |
+| Footer su telefono (Vibrolux ≤767px) | 2 colonne larghe quanto le voci, 11px, margini 12px, nessuna voce a capo | colonne 132 / 178 px, 0 voci fuori schermo, 0 a capo |
+| "Posizione" nel footer | primo tocco cambia solo l'etichetta | "Apri posizione ↗", la pagina resta |
 | Console / 404 | — | nessun errore, nessuna risposta ≥400 |
 
 ## Misurato dopo il secondo giro di feedback (Playwright, 1440×900 e 390×844)
@@ -89,10 +104,11 @@ Trigger: IntersectionObserver `rootMargin: -80px 0px`, classe aggiunta una volta
 4. **Quando la sezione auto diventa scura**: Porsche alterna `toDark/toWhite` ma il trigger non è recuperabile; qui scatta quando la sezione attraversa il centro dello schermo.
 5. **Header**: sostituito dall'header Vibrolux (valori sopra). Su mobile resta il menu di newland.
 6. **Tile auto senza video in hover**: Porsche fa partire un video, qui ci sono solo foto.
-7. **Tipografia**: dimensioni misurate a 1440px e rese fluide con `clamp`; il font è Lato (Porsche Next non è utilizzabile).
+7. **Tipografia**: dimensioni misurate a 1440px e rese fluide con `clamp`; il font è Archivo (Porsche Next non è utilizzabile).
 8. **Scrub del logo nel footer**: Vibrolux usa GSAP ScrollTrigger con `scrub: 1.5`; qui lo stesso ritardo è reso con un inseguimento esponenziale (costante 0.5s, ~1.5s per arrivare a destinazione). Il trattino del logo Pollesel prende il ruolo del cerchio di Vibrolux.
 9. **Hero newland con foto**: in newland ogni voce ha un video; qui ogni servizio ha una foto (stesso swap istantaneo, preparate al primo ingresso del puntatore). La foto della diagnosi arriva solo a 960px.
 10. **Sfumatura sul video dell'hero e pulsante pausa**: non ci sono in newland; servono per leggere la lista bianca e per poter fermare un video in autoplay.
 11. **Logo dell'header**: Vibrolux lo nasconde dopo uno schermo; qui l'hero è alto 64px in meno, quindi sparisce alla fine dell'hero, prima di passare sulla fascia bianca.
 12. **Schede a tre**: Porsche allarga una coppia 55/45; su file da tre ho tenuto la stessa logica con 40/30/30.
-13. **Chi siamo**: lo shader e i tempi sono quelli di Vibrolux; cambiano i colori (nero Porsche, grigi del footer, ambra al posto del blu Vibrolux) e il carattere (Lato 700 al posto del Vibrolux Display). Al posto delle cifre ci sono telefono e indirizzo.
+13. **Chi siamo**: lo shader e i tempi sono quelli di Vibrolux; cambiano i colori (nero Porsche, grigi del footer, rosso Pollesel al posto del blu Vibrolux) e il carattere (Archivo Expanded Bold al posto del Vibrolux Display). Al posto delle cifre ci sono telefono e indirizzo.
+14. **Logo Eurorepar**: il file pubblicato da eurorepar.it è un'immagine dentro un SVG; l'ho ricalcato in vettoriale monocromatico (disco e scritte pieni, "E" scavata). Da sostituire con il vettoriale ufficiale del kit della rete.

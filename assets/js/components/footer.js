@@ -72,9 +72,28 @@ function scrubLogo(footer) {
   draw(0); kick();
 }
 
+// FooterAnchor di Vibrolux: un link con `confirm` vuole due tocchi; il primo cambia solo l'etichetta
+// ("Apri posizione ↗"), così un tocco per sbaglio non porta fuori su Maps. Si disarma toccando altrove o dopo 4s.
+function confirmLinks(footer) {
+  footer.querySelectorAll('a[data-confirm]').forEach((a) => {
+    const label = a.querySelector('span:last-child');
+    const text = label.textContent;
+    let armed = false, t = null;
+    label.setAttribute('aria-live', 'polite');
+    const set = (v) => {
+      armed = v; clearTimeout(t);
+      label.textContent = v ? `${a.dataset.confirm} ↗` : text;
+      if (v) t = setTimeout(() => set(false), 4000);
+    };
+    a.addEventListener('click', (e) => { if (!armed) { e.preventDefault(); set(true); } else set(false); });
+    document.addEventListener('pointerdown', (e) => { if (armed && !a.contains(e.target)) set(false); });
+  });
+}
+
 export function initFooter() {
   const footer = document.querySelector('.site-footer');
   if (!footer) return;
   revealColumns(footer);
+  confirmLinks(footer);
   scrubLogo(footer);
 }

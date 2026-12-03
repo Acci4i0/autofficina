@@ -17,11 +17,11 @@
   display: inline-block; height: 16px; width: calc(16px * 508 / 42); background: currentColor;
   -webkit-mask: url("../brand/pollesel-wordmark.svg") no-repeat 0 0 / 100% 100%; mask: url("../brand/pollesel-wordmark.svg") no-repeat 0 0 / 100% 100%;
 }
-.logo__year { font-size: 22.33px; }
+.logo__year { font-size: 22.89px; font-stretch: 125%; }  /* Archivo: altezza delle cifre 0.699 em = altezza del wordmark */
 .logo-dash { transition: width .5s cubic-bezier(.4, 0, .2, 1); }
 .logo__spacer .logo-dash { min-width: 14px; height: 2.5px; margin-left: 2px; }
 .logo__ink .logo-dash { padding-bottom: 6.75px; margin-left: 2px; width: 14px; min-width: 14px; }
-.logo__ink .logo-dash > span { display: block; min-width: 14px; height: 2.5px; background: currentColor; }
+.logo__ink .logo-dash > span { display: block; min-width: 14px; height: 2.5px; background: var(--c-red); }
 @media (hover: hover) and (min-width: 1000px) {
   .logo:hover .logo__spacer .logo-dash { min-width: 40px; }
   .logo:hover .logo__ink .logo-dash { width: 40px; }
@@ -32,7 +32,7 @@
 .site-header__logo { position: relative; z-index: 95; display: inline-block; pointer-events: auto; color: #fff; transition: opacity .25s ease, color .5s ease; }
 .site-header__logo .logo__line { font-size: 34px; line-height: 36px; }
 .site-header__logo .logo__mark { height: 20px; width: calc(20px * 508 / 42); }
-.site-header__logo .logo__year { font-size: 27.9px; }
+.site-header__logo .logo__year { font-size: 28.61px; }
 .site-header.is-scrolled .site-header__logo { opacity: 0; pointer-events: none; }
 .pill-wrap { position: absolute; top: 0; right: 0; padding: 36px 36px 0; display: flex; align-items: flex-start; gap: 8px; z-index: 100;
   transition: opacity .35s, visibility .35s; }
@@ -43,14 +43,14 @@
 .pill__logo { display: none; flex-shrink: 0; margin-left: -8px; transform-origin: right center; }
 .pill__logo .logo__line { font-size: 21px; line-height: 22px; }
 .pill__logo .logo__mark { height: 12px; width: calc(12px * 508 / 42); }
-.pill__logo .logo__year { font-size: 16.7px; }
+.pill__logo .logo__year { font-size: 17.17px; }
 .site-header.is-scrolled .pill__logo { display: block; }
 .pill__items { display: flex; align-items: center; gap: 28px; }
 .pill__item { position: relative; flex-shrink: 0; transition: color .5s; }
 .pill:has(.pill__item:hover) .pill__item:not(:hover) { color: #b9bec6; }
-.pill__cta { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 12px; background: #eef0f3; color: #2b2f36;
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: .01em; text-transform: uppercase; transition: background-color .25s; }
-.pill__cta:hover { background: #fff; }
+.pill__cta { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 12px; background: var(--c-red); color: #fff;
+  font-size: 11px; font-weight: 600; font-stretch: 125%; letter-spacing: .06em; text-transform: uppercase; transition: background-color .25s; }
+.pill__cta:hover { background: #b00022; }
 .pill__cta:active { transform: scale(.985); }
 .pill--mobile { display: none; min-width: 0; gap: 0; padding: 4px; }
 @media (max-width: 999.98px) {
@@ -58,7 +58,7 @@
   .pill-wrap { padding: 20px 20px 0; }
   .site-header__logo .logo__line { font-size: 28px; line-height: 30px; }
   .site-header__logo .logo__mark { height: 16px; width: calc(16px * 508 / 42); }
-  .site-header__logo .logo__year { font-size: 22.33px; }
+  .site-header__logo .logo__year { font-size: 22.89px; font-stretch: 125%; }  /* Archivo: altezza delle cifre 0.699 em = altezza del wordmark */
   .pill--desktop { display: none; }
   .pill--mobile { display: flex; }
 }
@@ -115,17 +115,38 @@
 .hero__pause[data-state="paused"] .i-play { display: block; }
 
 /* Tipografia e griglia newland (valori 1:1, html newland = 10px) */
-.caption-uppercase { font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.caption-uppercase { font-size: 10px; line-height: 12px; font-weight: 600; font-stretch: 125%; letter-spacing: .06em; text-transform: uppercase; }
 .caption { font-size: 10px; line-height: 12px; letter-spacing: .02em; }
-.body-large { font-size: 20px; line-height: 22px; letter-spacing: -.03em; }
+.body-large { font-size: 20px; line-height: 22px; letter-spacing: -.02em; }
 @media (min-width: 1024px) { .body-large { font-size: 24px; line-height: 26px; } }
 .grid-default { display: grid; column-gap: 16px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (min-width: 1024px) { .grid-default { grid-template-columns: repeat(24, minmax(0, 1fr)); } }
 
 /* Intro sotto l'hero, nella fascia bianca (newland 52628 .intro) */
-.intro { padding: 8px 16px 68px; }
+.intro { padding: 8px 16px 68px; row-gap: 24px; }
 .intro p { grid-column: span 5; }
 @media (min-width: 1024px) { .intro p { grid-column: span 6; } }
+
+/* Marchi "affiliati": Citroën, DS Automobiles, rete Eurorepar. Monocromatici (currentColor), altezze bilanciate a occhio */
+.brands { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 32px; color: var(--c-dark); }
+.brands__item svg { display: block; width: auto; }
+.brands__item--citroen svg { height: 40px; }
+.brands__item--ds-automobiles svg { height: 11px; }
+.brands__item--eurorepar svg { height: 26px; }
+.intro__brands { grid-column: 1 / -1; }
+@media (min-width: 1024px) { .intro__brands { grid-column: 15 / -1; justify-content: flex-end; align-self: start; } }
+.brands--light { color: #fff; }
+/* righe su una sola linea: in "Chi siamo" (30% della riga, come il quadrato Vibrolux) e sui telefoni */
+.hz-stats__brands .brands { gap: 16px 24px; }
+.hz-stats__brands .brands__item--citroen svg { height: 36px; }
+.hz-stats__brands .brands__item--ds-automobiles svg { height: 9.5px; }
+.hz-stats__brands .brands__item--eurorepar svg { height: 23px; }
+@media (max-width: 767px) {
+  .brands { gap: 16px 20px; }
+  .brands__item--citroen svg, .hz-stats__brands .brands__item--citroen svg { height: 34px; }
+  .brands__item--ds-automobiles svg, .hz-stats__brands .brands__item--ds-automobiles svg { height: 9px; }
+  .brands__item--eurorepar svg, .hz-stats__brands .brands__item--eurorepar svg { height: 22px; }
+}
 
 /* ---------- Chi siamo: Horizon + Stats di Vibrolux (components/sections/Horizon, Stats) ---------- */
 .horizon { position: relative; width: 100%; }
@@ -149,11 +170,14 @@
 @media (hover: hover) { .hz-btn:hover { background: #b9bec6; color: var(--c-dark); } }
 .hz-stats__list { container-type: inline-size; display: flex; flex-direction: column; gap: 96px; margin-top: 120px; width: 100%; }
 .hz-stat { display: flex; flex-direction: column; color: inherit; }
-.hz-stat__value { display: flex; align-items: center; font-weight: 700; font-size: min(96px, 12cqw); line-height: 1; white-space: nowrap; letter-spacing: -.01em; }
+.hz-stat__value { display: flex; align-items: center; font-weight: 700; font-stretch: 125%; font-size: min(96px, 9.2cqw); line-height: 1; white-space: nowrap; letter-spacing: -.02em; }
 .hz-stat__caption { margin-top: .4em; max-width: 36.6em; color: #b9bec6; }
+/* nell'angolo in basso a sinistra, dove Vibrolux mette il quadrato (Stats .media: assoluto, 30% della riga) */
+.hz-stats__brands { position: absolute; left: 0; bottom: 0; width: 30%; display: flex; flex-direction: column; gap: 24px; }
+.hz-stats__brands-label { color: #b9bec6; }
 @media (hover: hover) { .hz-stat { transition: opacity .25s; } .hz-stat:hover { opacity: .66; } }
-.t-eyebrow { display: flex; align-items: baseline; position: relative; font-family: var(--font-mono); font-size: 12px; line-height: 1.3; letter-spacing: .01em; text-transform: uppercase; }
-.t-eyebrow::before { content: ""; display: block; flex: none; width: .6667em; height: .6667em; margin-right: .6667em; margin-top: -.05em; background-color: currentColor; }
+.t-eyebrow { display: flex; align-items: baseline; position: relative; font-size: 12px; font-weight: 500; font-stretch: 125%; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; }
+.t-eyebrow::before { content: ""; display: block; flex: none; width: .6667em; height: .6667em; margin-right: .6667em; margin-top: -.05em; background-color: var(--c-red); }
 @media (max-width: 1179.98px) {
   .hz-stats { padding-left: 48px; padding-right: 48px; }
   .hz-stats__text { font-size: 28px; }
@@ -165,8 +189,9 @@
   .hz-stats__col { display: contents; }
   .hz-stats__content p { max-width: 100%; padding-right: 1em; }
   .hz-stats__list { gap: 24px; margin-top: 24px; }
-  .hz-stat__value { font-size: min(52px, 12cqw); }
+  .hz-stat__value { font-size: min(52px, 9.2cqw); }
   .hz-stat__caption { max-width: 25em; }
+  .hz-stats__brands { position: relative; width: 100%; margin-top: 24px; }
 }
 
 /* ---------- Servizi (CarRange): sezione che diventa scura, 2 file da 3 schede ---------- */
@@ -230,11 +255,11 @@
 /* ---------- Footer in stile Vibrolux: indice numerato mono + logo a tutta larghezza animato con lo scroll ---------- */
 .site-footer { background: var(--c-dark); color: #fff; padding: 0 120px 60px; }
 .site-footer__inner { max-width: 1440px; margin: 0 auto; padding-top: 82px; width: 100%; }
-.t-mono { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .01em; line-height: 1.3; text-transform: uppercase; }
+.t-mono { font-size: 12px; font-weight: 500; font-stretch: 125%; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .f-nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; align-items: start; column-gap: 24px; row-gap: 48px; }
 .f-list { display: flex; flex-direction: column; gap: 8px; }
 .f-link { display: flex; transition: opacity .25s; }
-@media (hover: hover) { a.f-link:hover { opacity: .66; } }
+@media (hover: hover) { a.f-link { transition: color .25s; } a.f-link:hover { color: var(--c-red); } }
 .f-num { flex: none; width: 4em; color: #b9bec6; }
 .f-colophon { display: grid; margin-top: 96px; width: fit-content; outline: none; }
 .f-copyright, .f-credits { display: flex; grid-area: 1 / 1; transition: opacity .25s; }
@@ -243,14 +268,16 @@
 .f-colophon:hover .f-credits, .f-colophon:focus-within .f-credits { opacity: 1; pointer-events: auto; }
 .f-logo { margin-top: 96px; width: 100%; }
 .f-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
-.f-logo [data-dash] { transform-box: fill-box; transform-origin: 50% 50%; }
+.f-logo [data-dash] { transform-box: fill-box; transform-origin: 50% 50%; fill: var(--c-red); }
 @media (max-width: 1179.98px) { .site-footer { padding-left: 48px; padding-right: 48px; } .f-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .f-num { width: 3em; } }
+/* telefono: come Vibrolux ≤767px (margini 12px, 11px senza spaziatura, colonne larghe quanto le voci, numeri 2.3em) */
 @media (max-width: 767px) {
-  .site-footer { padding: 0 24px 96px; }
+  .site-footer { padding: 0 12px 96px; }
   .site-footer__inner { padding-top: 96px; }
-  .f-nav, .f-colophon { font-size: 11px; letter-spacing: 0; }
-  .f-nav { column-gap: 12px; grid-template-columns: repeat(2, auto); }
-  .f-num { width: 3em; }
+  .f-nav, .f-colophon { font-size: 11px; letter-spacing: 0; font-stretch: 100%; } /* larghezza normale: due colonne in 366px */
+  .f-nav { column-gap: 12px; grid-template-columns: repeat(2, auto); justify-content: space-between; }
+  .f-num { width: 2.3em; }
+  .f-link { white-space: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) { .hero__media video, .visit__media video { display: none; } .hero__media { transform: none; } }
