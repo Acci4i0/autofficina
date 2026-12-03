@@ -37,8 +37,6 @@ export function initStage(stage) {
   // Titolo: 1.2s cubic-bezier(0,0,.2,1) da +40px · CTA e pausa: .4s ritardo .6s da +12px
   applyClassWhenScrollInto(stage.querySelectorAll('.stage__content .a-headline, .stage__content .a-button'));
   applyClassWhenScrollInto(stage.querySelectorAll('.stage__pause'), 'is-in', '80px 0px');
-  // Tile: 1.2s da +30px, ritardi 0 / .2 / .4s (≥1000px) via classi a-delay-*
-  applyClassWhenScrollInto(stage.querySelectorAll('.stage__tiles .a-tile'));
 
   // Pausa / riproduci
   const btn = stage.querySelector('.stage__pause');

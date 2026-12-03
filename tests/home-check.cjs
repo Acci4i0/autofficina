@@ -1,5 +1,4 @@
-// Verifica home (reference porsche.com/italy + apertura newland) in Playwright, Chrome di sistema.
-// Uso: BASE=http://127.0.0.1:8417/ PW_PATH=<percorso playwright> node tests/home-check.cjs
+// Verifica home in Playwright (Chrome di sistema). Uso: BASE=... PW_PATH=... node tests/home-check.cjs
 const path = require('path');
 const { chromium } = require(process.env.PW_PATH || 'playwright');
 const OUT = path.join(__dirname, 'output'); require('fs').mkdirSync(OUT, { recursive: true });
@@ -8,57 +7,47 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 async function run(name, opts, fn) {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await browser.newContext(opts); const page = await ctx.newPage();
+  const page = await (await browser.newContext(opts)).newPage();
   const errors = [], bad = [];
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
   page.on('response', (r) => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
   try { await fn(page); } finally { log(`[${name}] console:`, errors.length ? errors : 'ok'); log(`[${name}] >=400:`, bad.length ? bad : 'nessuna'); await browser.close(); }
 }
-const anim = (page, sel) => page.evaluate((s) => { const e = document.querySelector(s); const cs = getComputedStyle(e); return { cls: e.className, opacity: (+cs.opacity).toFixed(2), transform: cs.transform, anim: cs.animationName + ' ' + cs.animationDuration + ' ' + cs.animationDelay + ' ' + cs.animationTimingFunction }; }, sel);
 (async () => {
   await run('desktop-1440', { viewport: { width: 1440, height: 900 } }, async (page) => {
-    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await sleep(700); await page.screenshot({ path: `${OUT}/d-preloader.png` });
-    await sleep(3200);
-    log('preloader rimosso:', await page.evaluate(() => !document.querySelector('.preloader')));
-    log('titolo stage:', await anim(page, '.stage__headline'));
-    log('cta stage:', await anim(page, '.stage__ctas'));
-    log('video stage:', await page.evaluate(() => { const v = document.querySelector('.stage video'); return { src: v.currentSrc.split('/').pop(), playing: !v.paused && v.currentTime > 0 }; }));
-    log('scroll indicator:', await page.evaluate(() => document.querySelector('.scroll-indicator').className));
+    await page.goto(BASE, { waitUntil: 'domcontentloaded' }); await sleep(4200);
+    log('header:', await page.evaluate(() => { const l = document.querySelector('.site-header__logo').getBoundingClientRect(); const p = document.querySelector('.pill--desktop').getBoundingClientRect(); return { logoLeft: Math.round(l.left), logoTop: Math.round(l.top), pillRight: Math.round(innerWidth - p.right), pillTop: Math.round(p.top), pillW: Math.round(p.width), pillH: Math.round(p.height) }; }));
+    log('stage tiles presenti:', await page.evaluate(() => !!document.querySelector('.stage__tiles')), '· griglia servizi presente:', await page.evaluate(() => !!document.querySelector('.services')));
     await page.screenshot({ path: `${OUT}/d-stage.png` });
-    await page.mouse.wheel(0, 700); await sleep(1800);
-    log('tile stage:', await page.evaluate(() => [...document.querySelectorAll('.stage__tiles .tile')].map((t) => getComputedStyle(t).animationDelay + ' ' + (+getComputedStyle(t).opacity).toFixed(2)).join(' | ')));
-    await page.screenshot({ path: `${OUT}/d-tiles.png` });
-    await page.locator('#chi-siamo').scrollIntoViewIfNeeded(); await sleep(800); await page.screenshot({ path: `${OUT}/d-about.png` });
-    await page.locator('#servizi').scrollIntoViewIfNeeded(); await sleep(300);
-    log('servizi @300ms:', await page.evaluate(() => [...document.querySelectorAll('.services .tile')].slice(0, 3).map((t) => (+getComputedStyle(t).opacity).toFixed(2)).join(' ')));
-    await sleep(1800); await page.screenshot({ path: `${OUT}/d-services.png` });
-    await page.locator('.services .tile').first().hover(); await sleep(300);
-    log('zoom tile hover:', await page.evaluate(() => getComputedStyle(document.querySelector('.services .tile__img')).transform));
-    await page.locator('#auto').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 300); await sleep(1500);
-    log('auto sezione:', await page.evaluate(() => ({ dark: document.querySelector('.cars').classList.contains('is-dark'), bg: getComputedStyle(document.querySelector('.cars')).backgroundColor })));
-    const t0 = page.locator('.cars__wrap .car').first(); await t0.hover(); await sleep(700);
+    await page.evaluate(() => scrollTo(0, innerHeight * 1.2)); await sleep(800);
+    log('dopo 1.2 schermi:', await page.evaluate(() => ({ scrolled: document.querySelector('.site-header').className, logoOpacity: getComputedStyle(document.querySelector('.site-header__logo')).opacity, pillLogo: getComputedStyle(document.querySelector('.pill__logo')).display })));
+    await page.locator('#chi-siamo').scrollIntoViewIfNeeded(); await sleep(600);
+    log('chi siamo:', await page.evaluate(() => { const s = document.querySelector('.about').getBoundingClientRect(); const t = document.querySelector('.about__text').getBoundingClientRect(); const i = document.querySelector('.about__img').getBoundingClientRect(); return { margineSx: Math.round(t.left), margineDx: Math.round(innerWidth - i.right), testo: [Math.round(t.left), Math.round(t.right)], img: [Math.round(i.left), Math.round(i.right)] }; }));
+    await page.screenshot({ path: `${OUT}/d-about.png` });
+    await page.locator('#servizi').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 300); await sleep(1500);
+    log('schede servizi:', await page.evaluate(() => document.querySelectorAll('.cars__wrap .car').length));
+    await page.locator('.cars__wrap .car').first().hover(); await sleep(700);
     log('larghezze hover:', await page.evaluate(() => [...document.querySelectorAll('.cars__wrap .car')].slice(0, 2).map((c) => Math.round(c.getBoundingClientRect().width)).join(' / ')));
-    log('cta hover:', await page.evaluate(() => getComputedStyle(document.querySelector('.cars__wrap .car .car__cta')).opacity));
-    await page.screenshot({ path: `${OUT}/d-cars-hover.png` });
-    await page.locator('#contatti').scrollIntoViewIfNeeded(); await sleep(2000);
-    log('video contatti:', await page.evaluate(() => { const v = document.querySelector('.visit video'); return { src: v.currentSrc.split('/').pop(), playing: !v.paused }; }));
-    await page.screenshot({ path: `${OUT}/d-visit.png` });
-    await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await sleep(500); await page.screenshot({ path: `${OUT}/d-footer.png` });
+    await page.screenshot({ path: `${OUT}/d-services.png` });
+    await page.evaluate(() => scrollTo(0, document.querySelector('footer').offsetTop - innerHeight + 50)); await sleep(1500);
+    log('footer colonne:', await page.evaluate(() => [...document.querySelectorAll('[data-reveal]')].map((c) => (+getComputedStyle(c).opacity).toFixed(2)).join(' ')));
+    log('header in footer (top footer a innerHeight-50, atteso false):', await page.evaluate(() => document.querySelector('.site-header').classList.contains('in-footer')));
+    const mid = await page.evaluate(() => [...document.querySelectorAll('.f-logo [data-letter]')].slice(0, 3).map((l) => l.style.transform).join(' | '));
+    log('logo footer a inizio footer:', mid);
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await sleep(3500);
+    log('logo footer a fine pagina:', await page.evaluate(() => ({ lettere: [...document.querySelectorAll('.f-logo [data-letter]')].map((l) => l.style.transform).slice(0, 2).join(' | '), trattino: document.querySelector('.f-logo [data-dash]').style.transform, ultime: [...document.querySelectorAll('.f-logo [data-letter]')].slice(-1)[0].style.transform })));
+    log('header a fine pagina (atteso in-footer):', await page.evaluate(() => ({ inFooter: document.querySelector('.site-header').classList.contains('in-footer'), pillOpacity: getComputedStyle(document.querySelector('.pill-wrap')).opacity })));
+    await page.screenshot({ path: `${OUT}/d-footer.png` });
   });
   await run('mobile-390', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, async (page) => {
-    await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await sleep(900); await page.screenshot({ path: `${OUT}/m-preloader.png` });
-    await sleep(3200);
-    log('m video:', await page.evaluate(() => { const v = document.querySelector('.stage video'); return { src: v.currentSrc.split('/').pop(), playing: !v.paused }; }));
+    await page.goto(BASE, { waitUntil: 'domcontentloaded' }); await sleep(4200);
     await page.screenshot({ path: `${OUT}/m-stage.png` });
-    await page.locator('[data-burger]').tap(); await sleep(250); await page.screenshot({ path: `${OUT}/m-menu.png` });
+    await page.locator('[data-burger]').tap(); await sleep(250);
+    log('m menu:', await page.evaluate(() => getComputedStyle(document.querySelector('[data-mobile-menu]')).opacity)); await page.screenshot({ path: `${OUT}/m-menu.png` });
     await page.locator('[data-burger]').tap(); await sleep(200);
-    await page.locator('#chi-siamo').scrollIntoViewIfNeeded(); await sleep(600); await page.screenshot({ path: `${OUT}/m-about.png` });
-    await page.locator('#servizi').scrollIntoViewIfNeeded(); await sleep(1500); await page.screenshot({ path: `${OUT}/m-services.png` });
-    await page.locator('.cars__track').scrollIntoViewIfNeeded(); await sleep(1500);
-    log('m paginator:', await page.evaluate(() => [...document.querySelectorAll('.paginator button')].map((b) => b.className || '-').join(' ')));
-    await page.screenshot({ path: `${OUT}/m-cars.png` });
+    await page.locator('#chi-siamo').scrollIntoViewIfNeeded(); await sleep(500); await page.screenshot({ path: `${OUT}/m-about.png` });
+    await page.evaluate(() => document.querySelector('.cars__track').scrollIntoView()); await sleep(1200); await page.screenshot({ path: `${OUT}/m-services.png` });
+    await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await sleep(3500); await page.screenshot({ path: `${OUT}/m-footer.png` });
   });
 })();
